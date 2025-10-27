@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>High-Performance Image Hover</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        color: #fff;
+        font-family: "Gilroy", sans-serif;
+      }
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+      }
+
+      #main {
+        height: 100%;
+        width: 100%;
+        background-color: #111;
+        position: relative;
+      }
+
+      .elem {
+        height: 120px;
+        width: 100%;
+        border-bottom: 2px solid #fff;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        position: relative;
+        cursor: pointer;
+        padding-left: 40px;
+      }
+
+      .elem h1 {
+        font-size: 6vw;
+        position: relative;
+        z-index: 9;
+        mix-blend-mode: difference;
+      }
+
+      .elem img {
+        height: 150px;
+        width: 150px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 50%;
+        position: absolute;
+
+        opacity: 0;
+
+        transition: opacity linear 0.3s;
+        pointer-events: none;
+
+        transform: translate(-50%, -50%);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="main">
+      <div class="elem">
+        <h1>Oppenheimer</h1>
+        <img
+          src="https://upload.wikimedia.org/wikipedia/en/4/4a/Oppenheimer_%28film%29.jpg"
+          alt=""
+        />
+      </div>
+      <div class="elem">
+        <h1>SuperMan</h1>
+        <img
+          src="https://imgs.search.brave.com/4Ium44DbmbCZk4cvAQP8kOJJIHNZR9AYDVK-KaVTvhs/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJjYXZlLmNv/bS93cC93cDQwNjk3/NTMucG5n"
+          alt=""
+        />
+      </div>
+      <div class="elem">
+        <h1>Iron Man</h1>
+        <img
+          src="https://i.pinimg.com/736x/8a/c7/c0/8ac7c06c4ba671f2b668947239945231.jpg"
+          alt=""
+        />
+      </div>
+      <div class="elem">
+        <h1>Spider Man</h1>
+        <img
+          src="https://i.pinimg.com/736x/49/87/18/4987189dd1738f9007cd4a519f017229.jpg"
+          alt=""
+        />
+      </div>
+    </div>
+
+    <script>
+      const elems = document.querySelectorAll(".elem");
+
+      elems.forEach(function (elem) {
+        const img = elem.querySelector("img");
+
+        elem.addEventListener("mouseenter", function () {
+          img.style.opacity = 1;
+        });
+
+        elem.addEventListener("mouseleave", function () {
+          img.style.opacity = 0;
+        });
+
+        elem.addEventListener("mousemove", function (dets) {
+          const rect = elem.getBoundingClientRect();
+          const x = dets.clientX - rect.left;
+          const y = dets.clientY - rect.top;
+
+          img.style.transform = `translate(calc(${x}px - 50%), calc(${y}px - 50%))`;
+        });
+      });
+    </script>
+  </body>
+</html>
